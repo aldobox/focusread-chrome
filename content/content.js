@@ -43,7 +43,8 @@
   function createInterface() {
     const host = document.createElement("div");
     host.id = "focusread-ui-host";
-    const shadow = host.attachShadow({ mode: "open" });
+    // Closed so page scripts cannot reach the panel controls through host.shadowRoot.
+    const shadow = host.attachShadow({ mode: "closed" });
     shadow.innerHTML = `
       <style>
         :host { all: initial; }
@@ -134,11 +135,18 @@
       dots: [...shadow.querySelectorAll(".dot")]
     };
 
-    state.ui.main.addEventListener("click", handleCycle);
-    shadow.querySelector("[data-settings]").addEventListener("click", async () => {
+    // Only real user clicks may start an analysis: a page script calling .click() or
+    // dispatchEvent() would otherwise send page text to OpenRouter on the user's key.
+    state.ui.main.addEventListener("click", (event) => {
+      if (!event.isTrusted) return;
+      handleCycle();
+    });
+    shadow.querySelector("[data-settings]").addEventListener("click", async (event) => {
+      if (!event.isTrusted) return;
       await chrome.runtime.openOptionsPage();
     });
-    shadow.querySelector("[data-dismiss]").addEventListener("click", () => {
+    shadow.querySelector("[data-dismiss]").addEventListener("click", (event) => {
+      if (!event.isTrusted) return;
       removeHighlights();
       host.remove();
       state.level = 0;
