@@ -15,8 +15,8 @@
   },
   "type": "module",
   "scripts": {
-    "test": "node --test test/unit.test.mjs",
-    "check": "node --check background/service-worker.js && node --check content/content.js && node --check options/options.js && node --test test/unit.test.mjs",
+    "test": "node --test test/unit.test.mjs test/untrusted-click.test.mjs",
+    "check": "node --check background/service-worker.js && node --check content/content.js && node --check options/options.js && node --test test/unit.test.mjs test/untrusted-click.test.mjs",
     "validate": "node test/validate.mjs",
     "benchmark": "node test/benchmark.mjs"
   },
