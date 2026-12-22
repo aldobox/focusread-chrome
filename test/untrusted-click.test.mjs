@@ -8,7 +8,7 @@ import { JSDOM } from "jsdom";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const contentSource = fs.readFileSync(path.join(root, "content/content.js"), "utf8");
 
-function loadContentScript() {
+function loadContentScript({ setup } = {}) {
   const article = "<p>" + "FocusRead should only analyse this page when the reader asks for it. ".repeat(20) + "</p>";
   const dom = new JSDOM(`<!doctype html><html><body><main>${article}</main></body></html>`, { runScripts: "outside-only" });
   const { window } = dom;
@@ -34,6 +34,7 @@ function loadContentScript() {
     },
     storage: { onChanged: { addListener: () => {} } }
   };
+  setup?.(window);
   window.eval(contentSource);
   return { window, sent, shadowRoot: () => shadowRoot, trigger: () => triggerListener({ type: "FOCUSREAD_TRIGGER" }) };
 }
@@ -63,4 +64,21 @@ test("the keyboard command still starts the cycle", async () => {
   trigger();
   await tick();
   assert.ok(sent.length > 0, "FOCUSREAD_TRIGGER should run handleCycle");
+});
+
+test("the Summarise button is watched for being covered (clickjacking guard)", () => {
+  const observed = [];
+  loadContentScript({
+    setup(window) {
+      window.IntersectionObserverEntry = class { get isVisible() { return true; } };
+      window.IntersectionObserver = class {
+        constructor(callback, options) { this.options = options; }
+        observe(target) { observed.push({ target, options: this.options }); }
+      };
+    }
+  });
+  assert.equal(observed.length, 1);
+  assert.equal(observed[0].options.trackVisibility, true);
+  assert.ok(observed[0].options.delay >= 100, "trackVisibility requires delay >= 100");
+  assert.ok(observed[0].target.hasAttribute("data-main"), "the observer must watch the Summarise button");
 });

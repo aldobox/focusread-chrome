@@ -14,7 +14,8 @@
     analysis: null,
     selections: null,
     signature: "",
-    ui: null
+    ui: null,
+    mainVisible: false
   };
 
   if (document.body && document.body.innerText.replace(/\s/g, "").length >= 450) {
@@ -139,8 +140,26 @@
     // dispatchEvent() would otherwise send page text to OpenRouter on the user's key.
     state.ui.main.addEventListener("click", (event) => {
       if (!event.isTrusted) return;
+      if (!state.mainVisible) {
+        updateInterface("Something on this page is covering FocusRead, so that click was ignored.");
+        return;
+      }
       handleCycle();
     });
+
+    // Clickjacking guard: a page could lay a see-through decoy (pointer-events: none)
+    // over the panel so the reader presses Summarise without meaning to. Chrome's
+    // IntersectionObserver v2 reports whether the button is really unobscured.
+    // Where that API is missing (non-Chromium, jsdom) clicks are allowed as before.
+    const canTrackVisibility = typeof IntersectionObserver === "function"
+      && typeof IntersectionObserverEntry === "function"
+      && "isVisible" in IntersectionObserverEntry.prototype;
+    state.mainVisible = !canTrackVisibility;
+    if (canTrackVisibility) {
+      new IntersectionObserver((entries) => {
+        for (const entry of entries) state.mainVisible = entry.isVisible;
+      }, { trackVisibility: true, delay: 100, threshold: [0, 1] }).observe(state.ui.main);
+    }
     shadow.querySelector("[data-settings]").addEventListener("click", async (event) => {
       if (!event.isTrusted) return;
       await chrome.runtime.openOptionsPage();
