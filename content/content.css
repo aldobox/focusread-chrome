@@ -1,0 +1,45 @@
+span.focusread-highlight {
+  background-color: #fff0a8 !important;
+  color: inherit !important;
+  text-decoration-line: underline !important;
+  text-decoration-style: solid !important;
+  text-decoration-color: #8a5a00 !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 2px !important;
+  border-radius: 2px !important;
+  box-decoration-break: clone !important;
+  -webkit-box-decoration-break: clone !important;
+}
+
+span.focusread-level-2 {
+  background-color: #ffe47d !important;
+}
+
+span.focusread-level-3 {
+  background-color: #ffd54f !important;
+  text-decoration-thickness: 3px !important;
+}
+
+#focusread-ui-host {
+  position: fixed !important;
+  right: 20px !important;
+  bottom: 20px !important;
+  z-index: 2147483646 !important;
+  display: block !important;
+}
+
+@media (max-width: 600px) {
+  #focusread-ui-host {
+    right: 12px !important;
+    bottom: 12px !important;
+    left: 12px !important;
+  }
+}
+
+@media (forced-colors: active) {
+  span.focusread-highlight {
+    background-color: Highlight !important;
+    color: HighlightText !important;
+    text-decoration-color: HighlightText !important;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "focusread-chrome",
+  "version": "1.6.0",
+  "private": true,
+  "description": "Progressive reading filters for long web pages: underlines key sentences and keywords in three passes.",
+  "license": "MIT",
+  "author": "Aldo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aldobox/focusread-chrome.git"
+  },
+  "homepage": "https://github.com/aldobox/focusread-chrome#readme",
+  "bugs": {
+    "url": "https://github.com/aldobox/focusread-chrome/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/unit.test.mjs",
+    "check": "node --check background/service-worker.js && node --check content/content.js && node --check options/options.js && node --test test/unit.test.mjs",
+    "validate": "node test/validate.mjs",
+    "benchmark": "node test/benchmark.mjs"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FocusRead settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icons/icon-48.png" alt="" width="40" height="40">
+      <div>
+        <h1>FocusRead</h1>
+        <p>Progressive reading filters for long pages.</p>
+      </div>
+    </header>
+
+    <form id="settings-form">
+      <section aria-labelledby="openrouter-heading">
+        <h2 id="openrouter-heading">OpenRouter</h2>
+        <p class="setup">Extracted page sentences are sent to OpenRouter and the provider serving your selected model when you start an analysis.</p>
+        <div class="field">
+          <label>Model</label>
+          <p class="hint" id="openrouter-model-hint">Fixed to <code>openai/gpt-4.1</code> for strict JSON Schema structured output. This is not user-editable.</p>
+        </div>
+        <div class="field">
+          <label for="openrouter-key">OpenRouter API key</label>
+          <p class="hint" id="openrouter-key-hint">Your key is stored only in this Chrome profile. You can replace it here at any time.</p>
+          <input type="password" id="openrouter-key" name="openrouterApiKey" aria-describedby="openrouter-key-hint" required spellcheck="false" autocapitalize="off" autocomplete="off">
+        </div>
+        <p class="setup"><a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">Create or manage a key on OpenRouter</a></p>
+      </section>
+
+      <div class="actions">
+        <button type="submit" id="save-button">Save settings</button>
+        <p id="save-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section aria-labelledby="diagnostics-heading">
+      <h2 id="diagnostics-heading">Diagnostics</h2>
+      <p class="setup">Recent requests and errors are stored locally in this Chrome profile only.</p>
+      <div class="actions">
+        <button type="button" id="refresh-log">Refresh</button>
+        <button type="button" id="copy-log">Copy</button>
+        <button type="button" id="clear-log">Clear</button>
+        <p id="log-status" role="status" aria-live="polite"></p>
+      </div>
+      <pre id="diagnostics-log" class="log" aria-live="polite"></pre>
+    </section>
+
+    <footer>
+      <p>Click the page button three times for increasingly short filters. Click it a fourth time to restore the original page.</p>
+    </footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
